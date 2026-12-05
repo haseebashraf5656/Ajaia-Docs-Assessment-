@@ -76,13 +76,31 @@ validation (unknown email 404, self-share 400, invalid role 400); role upgrade
 and share removal; missing `X-User-Id` 401; title validation; and HTML
 sanitization (script, `onerror` and `onclick` stripped on save).
 
-## Deploy (Render, free tier)
+## Deploy (Railway, free trial, no card needed)
+
+Render asks for a credit card, Koyeb closed its free plan to new users in
+February 2026, and Hugging Face Spaces now needs a paid plan to create a
+Docker Space. The live deployment uses Railway instead — a one-time $5 trial
+credit, no card required, which covers this small app for the assessment.
 
 1. Push this repo to GitHub.
-2. In Render: New → Web Service → connect the repo.
-3. Render reads `render.yaml` (build: `pip install -r requirements.txt`,
-   start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
-4. Open the live URL Render gives you.
+2. Sign up at railway.app with GitHub (no card).
+3. New Project → Deploy from GitHub repo → select this repo.
+4. Railway detects Python and installs `requirements.txt`. If it asks for a
+   start command, use `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   (a `Procfile` with the same command is included).
+5. Settings → Networking → Generate Domain. Open the public URL it gives you.
+6. Add a Volume mounted at /data and set DOCS_DB=/data/docs.db, then redeploy.
+7. Log in as Haseeb and check a document opens.
+
+Notes: the free service sleeps after a few idle minutes and wakes on the next
+visit. Without an attached Volume, its disk is ephemeral, so documents reset
+when the service restarts — the seeded accounts and welcome document are
+recreated on boot.
+
+Alternative: Render works too with the included `render.yaml`, but Render
+asks for a card (a $1 verification hold, released immediately, no charge on
+the free tier) before it deploys a web service.
 
 ## Known limits (deliberate scope cuts)
 
@@ -96,9 +114,9 @@ sanitization (script, `onerror` and `onclick` stripped on save).
   shared with someone who has logged in at least once (unknown email → 404).
 - **Undo/redo is the browser's `execCommand` history.** It is per editing
   session and resets on reload.
-- **SQLite on one file.** On Render's free tier the disk is ephemeral, so
-  data resets when the service restarts or redeploys. Postgres is the
-  next step (see ARCHITECTURE.md).
+- **SQLite on one file.** On Railway the database lives on an attached Volume
+  (`DOCS_DB=/data/docs.db`), so data survives restarts and redeploys. Without a
+  Volume, data resets on redeploy. Postgres is the next step.
 - **No comments, no version history, no export.** Listed as next steps.
 
 See `ARCHITECTURE.md` for decisions and trade-offs, `AI_WORKFLOW.md` for how

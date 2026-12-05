@@ -2,7 +2,11 @@
 
 ## Live product
 
-- **Live URL:** _TODO — paste the Render URL after deploying_
+- **Live URL:** _TODO — paste the Railway URL after deploying_
+- **Hosting:** Railway, free trial ($5 credit, no card). `render.yaml` is also
+  included if a reviewer prefers Render, but Render asks for a card before
+  deploying a web service; Koyeb closed its free plan to new users in Feb 2026
+  and Hugging Face Spaces needs a paid plan for Docker Spaces.
 - **Test accounts (no password, demo login):**
   - Haseeb (owner demo): `haseeb@demo.local`
   - Amina (teammate demo): `amina@demo.local` — a document is already shared with her
@@ -70,7 +74,7 @@ Tests: `python -m pytest tests/ -q`
 
 ## What I would build next with another 2–4 hours
 
-1. Postgres instead of SQLite (persistent storage on Render)
+1. Postgres instead of SQLite (persistent storage on a host with a real database)
 2. Version history with restore
 3. Export to Markdown
 4. `.docx` import

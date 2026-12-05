@@ -64,7 +64,7 @@ clear 400 message, and the limit is stated in the UI and the README.
 | `contenteditable`, no editor library | No dependency, no build step, full control in the timebox | Fewer features than Quill/TipTap; `execCommand` is old but works everywhere |
 | Demo login by email | Reviewers can test sharing in seconds with no setup | Not production auth; stated clearly |
 | `.txt` / `.md` upload only | The conversion is small, safe and testable | No `.docx` — named as a cut |
-| Render free tier, one web service | `render.yaml` makes it a few clicks from GitHub | Ephemeral disk: data resets on restart |
+| Railway free trial, one service | Free $5 trial, no card; deploys from GitHub in minutes | Ephemeral disk: data resets on restart; service sleeps when idle |
 
 ## What was deliberately cut
 
@@ -77,7 +77,7 @@ clear 400 message, and the limit is stated in the UI and the README.
 
 ## With another 2–4 hours
 
-1. Postgres instead of SQLite (persistent on Render) — first, because it
+1. Postgres instead of SQLite (persistent on a host with a real database) — first, because it
    makes the live link trustworthy.
 2. Version history: keep a row per save with a timestamp and a restore button.
 3. Export to Markdown (HTML → Markdown on download).
