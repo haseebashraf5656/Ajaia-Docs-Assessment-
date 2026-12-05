@@ -86,17 +86,17 @@ credit, no card required, which covers this small app for the assessment.
 1. Push this repo to GitHub.
 2. Sign up at railway.app with GitHub (no card).
 3. New Project → Deploy from GitHub repo → select this repo.
-4. Railway detects Python and installs `requirements.txt`. If it asks for a
-   start command, use `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   (a `Procfile` with the same command is included).
+4. Railway detects Python and installs `requirements.txt`. The start command
+   is `python start.py` — it reads the port from the `PORT` environment
+   variable itself (a `Procfile` with the same command is included). Do not
+   use `uvicorn ... --port $PORT` as the start command: Railway runs it
+   without expanding `$PORT` and the app crashes.
 5. Settings → Networking → Generate Domain. Open the public URL it gives you.
-6. Add a Volume mounted at /data and set DOCS_DB=/data/docs.db, then redeploy.
-7. Log in as Haseeb and check a document opens.
+6. Log in as Haseeb and check a document opens.
 
 Notes: the free service sleeps after a few idle minutes and wakes on the next
-visit. Without an attached Volume, its disk is ephemeral, so documents reset
-when the service restarts — the seeded accounts and welcome document are
-recreated on boot.
+visit. Its disk is ephemeral, so documents reset when the service restarts —
+the seeded accounts and welcome document are recreated on boot.
 
 Alternative: Render works too with the included `render.yaml`, but Render
 asks for a card (a $1 verification hold, released immediately, no charge on
@@ -114,9 +114,9 @@ the free tier) before it deploys a web service.
   shared with someone who has logged in at least once (unknown email → 404).
 - **Undo/redo is the browser's `execCommand` history.** It is per editing
   session and resets on reload.
-- **SQLite on one file.** On Railway the database lives on an attached Volume
-  (`DOCS_DB=/data/docs.db`), so data survives restarts and redeploys. Without a
-  Volume, data resets on redeploy. Postgres is the next step.
+- **SQLite on one file.** On Render's free tier the disk is ephemeral, so
+  data resets when the service restarts or redeploys. Postgres is the
+  next step (see ARCHITECTURE.md).
 - **No comments, no version history, no export.** Listed as next steps.
 
 See `ARCHITECTURE.md` for decisions and trade-offs, `AI_WORKFLOW.md` for how
