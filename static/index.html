@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajaia Docs — lightweight collaborative editor</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Ajaia Docs</div>
+  <div class="top-right">
+    <span id="user-chip" class="user-chip" hidden></span>
+    <button id="logout-btn" class="btn small" hidden>Log out</button>
+  </div>
+</header>
+
+<main>
+  <!-- Login -->
+  <section id="login-view" class="card">
+    <h1>Welcome to Ajaia Docs</h1>
+    <p class="muted">A lightweight collaborative document editor. Log in with any email — new emails create an account.</p>
+    <form id="login-form">
+      <label>Email <input id="login-email" type="email" required placeholder="you@example.com"></label>
+      <label>Name (optional) <input id="login-name" type="text" placeholder="Your name"></label>
+      <button class="btn primary" type="submit">Log in</button>
+    </form>
+    <div class="divider">or try a demo account</div>
+    <div class="demo-row">
+      <button class="btn" data-demo="haseeb@demo.local" data-name="Haseeb Ashraf">Log in as Haseeb</button>
+      <button class="btn" data-demo="amina@demo.local" data-name="Amina Khan">Log in as Amina</button>
+    </div>
+    <p class="muted small">Demo login for review — no password. Amina already has a document shared with her by Haseeb.</p>
+  </section>
+
+  <!-- App -->
+  <section id="app-view" hidden>
+    <div id="docs-view">
+      <div class="actions-row">
+        <button id="new-doc-btn" class="btn primary">+ New document</button>
+        <label class="btn">Upload .txt / .md <input id="upload-input" type="file" accept=".txt,.md" hidden></label>
+        <span class="muted small">Uploads turn a .txt or .md file into a new editable document.</span>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="owned">My documents (<span id="owned-count">0</span>)</button>
+        <button class="tab" data-tab="shared">Shared with me (<span id="shared-count">0</span>)</button>
+      </div>
+      <ul id="owned-list" class="doc-list"></ul>
+      <ul id="shared-list" class="doc-list" hidden></ul>
+      <p id="empty-msg" class="muted" hidden>No documents yet. Create one or upload a file.</p>
+    </div>
+
+    <div id="editor-view" hidden>
+      <div class="editor-top">
+        <button id="back-btn" class="btn small">← All documents</button>
+        <span id="role-badge" class="badge"></span>
+        <span id="save-status" class="muted small"></span>
+      </div>
+      <input id="doc-title" class="doc-title" type="text" placeholder="Untitled document">
+      <div id="viewer-banner" class="banner" hidden>You have view-only access to this document.</div>
+      <div id="toolbar" class="toolbar">
+        <button data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button>
+        <button data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button>
+        <button data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button>
+        <button data-cmd="formatBlock" data-val="H1" title="Heading 1" aria-label="Heading 1">H1</button>
+        <button data-cmd="formatBlock" data-val="H2" title="Heading 2" aria-label="Heading 2">H2</button>
+        <button data-cmd="formatBlock" data-val="H3" title="Heading 3" aria-label="Heading 3">H3</button>
+        <button data-cmd="formatBlock" data-val="P" title="Normal text" aria-label="Normal text">¶</button>
+        <button data-cmd="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list">• List</button>
+        <button data-cmd="insertOrderedList" title="Numbered list" aria-label="Numbered list">1. List</button>
+        <button data-cmd="undo" title="Undo" aria-label="Undo">Undo</button>
+        <button data-cmd="redo" title="Redo" aria-label="Redo">Redo</button>
+      </div>
+      <div id="editor" class="editor" contenteditable="true"></div>
+      <button id="save-btn" class="btn primary">Save</button>
+
+      <div id="share-panel" class="card" hidden>
+        <h3>Share this document</h3>
+        <form id="share-form" class="share-form">
+          <input id="share-email" type="email" required placeholder="teammate@example.com">
+          <select id="share-role">
+            <option value="editor">Can edit</option>
+            <option value="viewer">Can view</option>
+          </select>
+          <button class="btn primary" type="submit">Share</button>
+        </form>
+        <ul id="shares-list" class="shares-list"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
